@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canteen Token System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Canteen Token System</h1>
+
+    <div class="menu">
+      <h3>Menu</h3>
+      <p>1. Tea - ₹10</p>
+      <p>2. Coffee - ₹15</p>
+      <p>3. Samosa - ₹20</p>
+    </div>
+
+    <div class="order-form">
+      <h3>Place Your Order</h3>
+      <label>Tea Quantity:
+        <input type="number" id="teaQty" value="0" min="0" />
+      </label><br />
+      <label>Coffee Quantity:
+        <input type="number" id="coffeeQty" value="0" min="0" />
+      </label><br />
+      <label>Samosa Quantity:
+        <input type="number" id="samosaQty" value="0" min="0" />
+      </label><br />
+      <button onclick="generateBill()">View Bill</button>
+    </div>
+
+    <div id="billSection" class="bill hidden">
+      <h3>Bill Summary</h3>
+      <div id="billDetails"></div>
+      <p id="subtotal"></p>
+      <p id="tax"></p>
+      <p id="total"></p>
+      <button onclick="checkout()">Checkout and Exit</button>
+    </div>
+  </div>
+
+  <script>
+    function generateBill() {
+      const teaQty = parseInt(document.getElementById("teaQty").value) || 0;
+      const coffeeQty = parseInt(document.getElementById("coffeeQty").value) || 0;
+      const samosaQty = parseInt(document.getElementById("samosaQty").value) || 0;
+
+      const TEA_PRICE = 10;
+      const COFFEE_PRICE = 15;
+      const SAMOSA_PRICE = 20;
+      const TAX_RATE = 0.05;
+
+      const teaTotal = teaQty * TEA_PRICE;
+      const coffeeTotal = coffeeQty * COFFEE_PRICE;
+      const samosaTotal = samosaQty * SAMOSA_PRICE;
+
+      const subtotal = teaTotal + coffeeTotal + samosaTotal;
+      const tax = subtotal * TAX_RATE;
+      const grandTotal = subtotal + tax;
+
+      let details = "";
+      if (teaQty > 0) details += `Tea x ${teaQty} = ₹${teaTotal}<br>`;
+      if (coffeeQty > 0) details += `Coffee x ${coffeeQty} = ₹${coffeeTotal}<br>`;
+      if (samosaQty > 0) details += `Samosa x ${samosaQty} = ₹${samosaTotal}<br>`;
+
+      document.getElementById("billDetails").innerHTML = details || "No items selected.";
+      document.getElementById("subtotal").textContent = `Subtotal: ₹${subtotal}`;
+      document.getElementById("tax").textContent = `Tax (5%): ₹${tax.toFixed(2)}`;
+      document.getElementById("total").textContent = `Grand Total: ₹${grandTotal.toFixed(2)}`;
+      document.getElementById("billSection").classList.remove("hidden");
+    }
+
+    function checkout() {
+      alert("Thank you for visiting the Canteen. Have a great day!");
+      location.reload();
+    }
+  </script>
+</body>
+</html>
